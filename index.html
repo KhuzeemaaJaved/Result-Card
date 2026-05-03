@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8th Grade Result Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            background: #0d0d0d;
+            background-image:
+                radial-gradient(ellipse at 20% 20%, rgba(212,175,55,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(212,175,55,0.05) 0%, transparent 50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 600px;
+            background: linear-gradient(145deg, #161616, #111111);
+            border: 1px solid rgba(212,175,55,0.2);
+            border-radius: 4px;
+            padding: 52px 48px 40px;
+            position: relative;
+            box-shadow:
+                0 0 0 1px rgba(255,255,255,0.03),
+                0 40px 80px rgba(0,0,0,0.6),
+                inset 0 1px 0 rgba(255,255,255,0.06);
+            animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Corner ornaments */
+        .card::before, .card::after {
+            content: '';
+            position: absolute;
+            width: 24px; height: 24px;
+            border-color: rgba(212,175,55,0.5);
+            border-style: solid;
+        }
+        .card::before { top: 14px; left: 14px; border-width: 1px 0 0 1px; }
+        .card::after  { bottom: 14px; right: 14px; border-width: 0 1px 1px 0; }
+
+        .corner-br::before, .corner-br::after {
+            content: '';
+            position: absolute;
+            width: 24px; height: 24px;
+            border-color: rgba(212,175,55,0.5);
+            border-style: solid;
+        }
+        .corner-br::before { top: 14px; right: 14px; border-width: 1px 1px 0 0; }
+        .corner-br::after  { bottom: 14px; left: 14px; border-width: 0 0 1px 1px; }
+
+        .header-area {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .eyebrow {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: rgba(212,175,55,0.7);
+            margin-bottom: 12px;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #f5f0e8;
+            line-height: 1.2;
+            letter-spacing: 0.01em;
+        }
+
+        .title span {
+            color: #d4af37;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(212,175,55,0.3), transparent);
+        }
+        .divider-diamond {
+            width: 6px; height: 6px;
+            background: #d4af37;
+            transform: rotate(45deg);
+            opacity: 0.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead tr th {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(212,175,55,0.6);
+            padding: 0 16px 14px;
+            text-align: left;
+            border-bottom: 1px solid rgba(212,175,55,0.15);
+        }
+        thead tr th:not(:first-child) { text-align: center; }
+
+        tbody tr {
+            transition: background 0.2s;
+            animation: rowIn 0.5s cubic-bezier(0.22,1,0.36,1) both;
+        }
+        tbody tr:nth-child(1) { animation-delay: 0.1s; }
+        tbody tr:nth-child(2) { animation-delay: 0.18s; }
+        tbody tr:nth-child(3) { animation-delay: 0.26s; }
+        tbody tr:nth-child(4) { animation-delay: 0.34s; }
+
+        @keyframes rowIn {
+            from { opacity: 0; transform: translateX(-8px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        tbody tr:hover { background: rgba(212,175,55,0.04); }
+
+        tbody tr td {
+            padding: 16px 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            color: #e8e2d8;
+            font-size: 15px;
+            font-weight: 300;
+        }
+        tbody tr td:not(:first-child) { text-align: center; }
+
+        .subject-name {
+            font-weight: 500;
+            color: #f0ece4;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 2px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+        .grade-aplus {
+            background: rgba(212,175,55,0.12);
+            color: #d4af37;
+            border: 1px solid rgba(212,175,55,0.3);
+        }
+        .grade-a {
+            background: rgba(180,220,180,0.08);
+            color: #8ecf8e;
+            border: 1px solid rgba(180,220,180,0.2);
+        }
+
+        .totals-row td {
+            padding-top: 14px !important;
+            padding-bottom: 4px !important;
+            border-bottom: none !important;
+            color: rgba(212,175,55,0.5) !important;
+            font-size: 12px !important;
+            letter-spacing: 0.08em;
+            font-weight: 500 !important;
+        }
+        .totals-row td:not(:first-child) {
+            color: #c8b87a !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+        }
+
+        /* Percentage block — outside table */
+        .percentage-block {
+            margin-top: 32px;
+            background: linear-gradient(135deg, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0.03) 100%);
+            border: 1px solid rgba(212,175,55,0.2);
+            border-radius: 4px;
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: fadeUp 0.8s 0.5s cubic-bezier(0.22,1,0.36,1) both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .percentage-block::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(212,175,55,0.015) 20px,
+                rgba(212,175,55,0.015) 21px
+            );
+        }
+
+        .perc-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgba(212,175,55,0.6);
+            position: relative;
+        }
+
+        .perc-label .sub {
+            display: block;
+            margin-top: 6px;
+            font-size: 13px;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            color: rgba(255,255,255,0.35);
+            text-transform: none;
+        }
+
+        .perc-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 900;
+            color: #d4af37;
+            line-height: 1;
+            position: relative;
+            text-shadow: 0 0 40px rgba(212,175,55,0.3);
+        }
+
+        .perc-number sup {
+            font-size: 22px;
+            vertical-align: super;
+            opacity: 0.7;
+        }
+
+        .perc-rank {
+            text-align: right;
+            position: relative;
+        }
+
+        .rank-label {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(212,175,55,0.5);
+            margin-bottom: 4px;
+        }
+
+        .rank-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: #f0ece4;
+            font-weight: 700;
+        }
+
+        .rank-stars {
+            margin-top: 6px;
+            color: #d4af37;
+            font-size: 13px;
+            letter-spacing: 3px;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.18);
+            letter-spacing: 0.12em;
+        }
+    </style>
+</head>
+<body>
+    <div class="card corner-br">
+        <div class="header-area">
+            <div class="eyebrow">Academic Record · 2024–25</div>
+            <h1 class="title">8th Grade <span>Final Result</span></h1>
+            <div class="divider">
+                <div class="divider-line"></div>
+                <div class="divider-diamond"></div>
+                <div class="divider-line"></div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Grade</th>
+                    <th>Total</th>
+                    <th>Obtained</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="subject-name">Urdu</td>
+                    <td><span class="grade-badge grade-aplus">A+</span></td>
+                    <td>100</td>
+                    <td>95</td>
+                </tr>
+                <tr>
+                    <td class="subject-name">Mathematics</td>
+                    <td><span class="grade-badge grade-aplus">A+</span></td>
+                    <td>100</td>
+                    <td>100</td>
+                </tr>
+                <tr>
+                    <td class="subject-name">Science</td>
+                    <td><span class="grade-badge grade-aplus">A+</span></td>
+                    <td>100</td>
+                    <td>100</td>
+                </tr>
+                <tr>
+                    <td class="subject-name">English</td>
+                    <td><span class="grade-badge grade-aplus">A+</span></td>
+                    <td>100</td>
+                    <td>96</td>
+                </tr>
+                <tr class="totals-row">
+                    <td>Total Marks</td>
+                    <td></td>
+                    <td>400</td>
+                    <td>391</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Percentage block — outside the table -->
+        <div class="percentage-block">
+            <div class="perc-label">
+                Overall Result
+                <span class="sub">391 out of 400 marks</span>
+            </div>
+            <div class="perc-number">98<sup>%</sup></div>
+            <div class="perc-rank">
+                <div class="rank-label">Standing</div>
+                <div class="rank-value">Distinction</div>
+                <div class="rank-stars">★★★★★</div>
+            </div>
+        </div>
+
+        <div class="footer-note">Issued by the Academic Board &nbsp;·&nbsp; Result is final</div>
+    </div>
+</body>
+</html>
